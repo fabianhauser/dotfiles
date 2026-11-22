@@ -20,12 +20,12 @@ let
   ];
   workspaceRainbowCss = lib.concatStrings (
     lib.imap0 (n: color: ''
-      #workspaces button#sway-workspace-${toString n} {
+      #workspaces button.workspace-index-${toString n} {
           background-color: alpha(@${color}, 0.4);
           color: @base05;
           border-bottom: 3px solid @${color};
       }
-      #workspaces button#sway-workspace-${toString n}.focused {
+      #workspaces button.workspace-index-${toString n}.focused {
           background-color: @${color};
           color: @base00;
       }

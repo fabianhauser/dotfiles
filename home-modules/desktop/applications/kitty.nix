@@ -5,7 +5,7 @@
       enable = true;
       settings = {
         term = "xterm";
-        background_opacity = lib.mkForce "0.7";
+        background_opacity = lib.mkForce "0.95";
       };
     };
   };
