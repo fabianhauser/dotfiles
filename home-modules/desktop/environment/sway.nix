@@ -3,19 +3,17 @@
   lib,
   config,
   osConfig,
-  dotfilesSwaySpaces,
   ...
 }:
 let
   inherit (lib)
     mkIf
+    mkOptionDefault
     getExe
     ;
   cfg = config.dotfiles.desktop;
   colors = config.lib.stylix.colors.withHashtag;
   pythonEnv = pkgs.python3.withPackages (ps: [ ps.i3ipc ]);
-  swaysome = dotfilesSwaySpaces.swaysome;
-  spacesMenu = dotfilesSwaySpaces.spacesMenu;
   backgroundsDir = "${config.home.homeDirectory}/cloud/pictures/backgrounds";
   workspaceBgScript = pkgs.writeScript "sway-workspace-bg" ''
     #!${pythonEnv}/bin/python3
@@ -187,113 +185,24 @@ in
         gaps.inner = 8;
         modifier = "Mod4";
 
-        startup = [
-          {
-            command = "${swaysome} init 0";
-            always = true;
-          }
-        ];
-
         keybindings =
           let
             mod = config.wayland.windowManager.sway.config.modifier;
             playerctl = getExe pkgs.playerctl;
             wpctl = "${pkgs.wireplumber}/bin/wpctl";
             brightnessctl = getExe pkgs.brightnessctl;
-            # space (first digit, swaysome group): number row, Mod+N / Mod+Shift+N
-            # project (second digit, swaysome workspace): function row, Mod+F{N} / Mod+Shift+F{N}
-            spaceKeys = {
-              "0" = [
-                "grave"
-                "0"
-              ];
-              "1" = [ "1" ];
-              "2" = [ "2" ];
-              "3" = [ "3" ];
-              "4" = [ "4" ];
-              "5" = [ "5" ];
-              "6" = [ "6" ];
-              "7" = [ "7" ];
-              "8" = [ "8" ];
-              "9" = [ "9" ];
+            ws = {
+              "0" = "grave";
             };
-            projectKeys = {
-              "0" = [
-                "F10"
-                "Escape"
-              ];
-              "1" = [ "F1" ];
-              "2" = [ "F2" ];
-              "3" = [ "F3" ];
-              "4" = [ "F4" ];
-              "5" = [ "F5" ];
-              "6" = [ "F6" ];
-              "7" = [ "F7" ];
-              "8" = [ "F8" ];
-              "9" = [ "F9" ];
-            };
-            spaceBindings = lib.concatMapAttrs (
-              n: keys:
-              lib.foldl' (
-                acc: key:
-                acc
-                // {
-                  "${mod}+${key}" = "exec ${swaysome} focus-space ${n}";
-                  "${mod}+Shift+${key}" = "exec ${swaysome} move-to-space ${n}";
-                }
-              ) { } keys
-            ) spaceKeys;
-            projectBindings = lib.concatMapAttrs (
-              n: keys:
-              lib.foldl' (
-                acc: key:
-                acc
-                // {
-                  "${mod}+${key}" = "exec ${swaysome} focus-project ${n}";
-                  "${mod}+Shift+${key}" = "exec ${swaysome} move-to-project ${n}";
-                }
-              ) { } keys
-            ) projectKeys;
           in
-          {
-            "${mod}+Return" = "exec ${getExe pkgs.kitty}";
-            "${mod}+Shift+q" = "kill";
-            "${mod}+d" = "exec ${getExe bemenuLauncher}";
-            "${mod}+h" = "focus left";
-            "${mod}+j" = "focus down";
-            "${mod}+k" = "focus up";
-            "${mod}+l" = "focus right";
-            "${mod}+Left" = "focus left";
-            "${mod}+Down" = "focus down";
-            "${mod}+Up" = "focus up";
-            "${mod}+Right" = "focus right";
-            "${mod}+Shift+h" = "move left";
-            "${mod}+Shift+j" = "move down";
-            "${mod}+Shift+k" = "move up";
-            "${mod}+Shift+l" = "move right";
-            "${mod}+Shift+Left" = "move left";
-            "${mod}+Shift+Down" = "move down";
-            "${mod}+Shift+Up" = "move up";
-            "${mod}+Shift+Right" = "move right";
-            "${mod}+b" = "splith";
-            "${mod}+v" = "splitv";
-            "${mod}+f" = "fullscreen toggle";
-            "${mod}+a" = "focus parent";
-            "${mod}+s" = "layout stacking";
-            "${mod}+w" = "layout tabbed";
-            "${mod}+e" = "layout toggle split";
-            "${mod}+Shift+space" = "floating toggle";
-            "${mod}+space" = "focus mode_toggle";
-            "${mod}+Shift+minus" = "move scratchpad";
-            "${mod}+minus" = "scratchpad show";
-            "${mod}+Shift+c" = "reload";
-            "${mod}+Shift+e" = "exec swaynag -t warning -m 'Exit sway?' -b 'Yes, exit sway' 'swaymsg exit'";
-            "${mod}+r" = "mode resize";
-
+          mkOptionDefault {
             "${mod}+Shift+d" = "exec ${getExe pkgs.rofimoji} --action clipboard --selector fuzzel";
-            "${mod}+Ctrl+n" = "exec ${spacesMenu} set-name";
-            "${mod}+x" = "exec ${swaysome} workspace-group-next-output";
-            "${mod}+y" = "exec ${swaysome} workspace-group-prev-output";
+            "${mod}+x" = "move workspace to output right";
+            "${mod}+y" = "move workspace to output left";
+
+            "${mod}+${ws."0"}" = "workspace number 0";
+
+            "${mod}+Shift+${ws."0"}" = "move container to workspace number 0";
 
             "Ctrl+mod1+l" = "exec ${osConfig.systemd.package or pkgs.systemd}/bin/loginctl lock-session";
             "Ctrl+mod1+Shift+L" = "exec ${osConfig.systemd.package or pkgs.systemd}/bin/systemctl suspend";
@@ -316,9 +225,7 @@ in
 
             # screenshot
             Print = "exec ${getExe pkgs.sway-contrib.grimshot} copy area";
-          }
-          // spaceBindings
-          // projectBindings;
+          };
 
       };
       extraConfig = ''
