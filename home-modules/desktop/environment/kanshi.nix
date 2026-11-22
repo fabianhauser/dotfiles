@@ -1,13 +1,11 @@
 {
   lib,
   config,
-  dotfilesSwaySpaces,
   ...
 }:
 let
   inherit (lib) mkIf;
   cfg = config.dotfiles.desktop;
-  swaysome = dotfilesSwaySpaces.swaysome;
 in
 {
   #  systemd.user.services.kanshi.Install.WantedBy = "home-manager-fhauser.service"; # TODO: Upstream array type of systemdTarget
@@ -23,7 +21,6 @@ in
         mkProfile = name: outputs: {
           profile = {
             inherit name outputs;
-            exec = [ "${swaysome} rearrange-workspaces" ];
           };
         };
 
