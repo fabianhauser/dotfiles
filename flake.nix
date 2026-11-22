@@ -46,10 +46,6 @@
       url = "github:nix-community/stylix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    swaysome = {
-      url = "git+https://git.qo.is/fabianhauser/swaysome.git";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     elephant-goldfish-model = {
       url = "github:google/elephant-goldfish-model";
       flake = false;
