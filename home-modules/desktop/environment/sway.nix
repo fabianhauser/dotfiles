@@ -43,15 +43,12 @@ let
     SWAYMSG = "${pkgs.sway}/bin/swaymsg"
 
     bg_proc = None
-    current_project = None
+    current_key = None
 
-    def project_of(workspace):
-        # sway reports num == -1 for workspaces with no leading number (e.g.
-        # a manually renamed workspace); -1 % 10 == 9 in Python, so this must
-        # be guarded explicitly rather than relying on modulo to skip it.
+    def workspace_key(workspace):
         if workspace is None or workspace.num == -1:
             return None
-        return str(workspace.num % 10)
+        return str(workspace.num)
 
     def screen_size():
         outputs = json.loads(subprocess.check_output([SWAYMSG, "-t", "get_outputs", "-r"]))
@@ -62,8 +59,8 @@ let
         ]
         return max(edges) if edges else None
 
-    def source_image(project):
-        matches = sorted(glob.glob(os.path.join(BACKGROUNDS_DIR, project + ".*")))
+    def source_image(key):
+        matches = sorted(glob.glob(os.path.join(BACKGROUNDS_DIR, key + ".*")))
         return matches[0] if matches else None
 
     def cached_image(src, size):
@@ -80,20 +77,20 @@ let
             os.replace(tmp, cache)
         return cache
 
-    def swaybg_cmd(project):
-        src = source_image(project)
+    def swaybg_cmd(key):
+        src = source_image(key)
         size = screen_size()
         if src and size:
             try:
                 return [SWAYBG, "-i", cached_image(src, size), "-m", "fill"]
             except (subprocess.CalledProcessError, OSError):
                 pass
-        return [SWAYBG, "-c", COLORS.get(project, "${colors.base00}")]
+        return [SWAYBG, "-c", COLORS.get(key, "${colors.base00}")]
 
-    def set_bg(project):
+    def set_bg(key):
         global bg_proc
         old_proc = bg_proc
-        bg_proc = subprocess.Popen(swaybg_cmd(project))
+        bg_proc = subprocess.Popen(swaybg_cmd(key))
         if old_proc is not None:
             def kill_old():
                 time.sleep(0.5)
@@ -110,22 +107,22 @@ let
     signal.signal(signal.SIGINT, cleanup)
 
     def on_focus(ipc, event):
-        global current_project
-        project = project_of(event.current)
-        if project is not None:
-            current_project = project
-            set_bg(current_project)
+        global current_key
+        key = workspace_key(event.current)
+        if key is not None:
+            current_key = key
+            set_bg(current_key)
 
     def on_output(ipc, event):
-        if current_project is not None:
-            set_bg(current_project)
+        if current_key is not None:
+            set_bg(current_key)
 
     ipc = i3ipc.Connection()
     focused = next((w for w in ipc.get_workspaces() if w.focused), None)
-    project = project_of(focused)
-    if project is not None:
-        current_project = project
-        set_bg(current_project)
+    key = workspace_key(focused)
+    if key is not None:
+        current_key = key
+        set_bg(current_key)
     ipc.on("workspace::focus", on_focus)
     ipc.on("output", on_output)
     ipc.main()
@@ -243,7 +240,7 @@ in
 
     systemd.user.services.sway-workspace-bg = {
       Unit = {
-        Description = "Per-project sway background images";
+        Description = "Per-workspace sway background images";
         After = [ "sway-session.target" ];
         PartOf = [ "graphical-session.target" ];
       };
