@@ -48,7 +48,6 @@
         ]
         ++ [
           # jitsi-meet-electron  # dropped: pins EOL electron-41
-          rdesktop
         ]
         ++ [
           transmission_4
