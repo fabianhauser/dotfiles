@@ -106,11 +106,11 @@
     "elephant-goldfish-model": {
       "flake": false,
       "locked": {
-        "lastModified": 1796679846,
-        "narHash": "sha256-h/FSZuYuiY41tTAkxcoe4fjNxJRUBpLBVkimFI3LCLg=",
+        "lastModified": 1796742978,
+        "narHash": "sha256-Qv6Ww/uX0WNmW8LjLeamecfcISMuQF4IDW1a12s8T0c=",
         "owner": "google",
         "repo": "elephant-goldfish-model",
-        "rev": "91dd99f155635f29bbd2949831006dc01feabdb5",
+        "rev": "41d5696aee3212f5e6ca7e4360a9d09e8d2333b5",
         "type": "github"
       },
       "original": {
