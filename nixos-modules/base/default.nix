@@ -1,5 +1,4 @@
 {
-  pkgs,
   ...
 }:
 
@@ -27,7 +26,6 @@
       dates = "monthly";
       options = "--delete-older-than 60d";
     };
-    package = pkgs.nixVersions.stable;
     extraOptions = ''
       experimental-features = nix-command flakes
     '';
@@ -35,15 +33,9 @@
 
   # Network services
   networking.networkmanager.enable = true;
-  networking.firewall = {
-    allowPing = true;
-    allowedTCPPorts = [ 22 ];
-  };
 
   services.openssh = {
     enable = true;
     settings.PasswordAuthentication = false;
   };
-
-  services.dbus.implementation = "broker";
 }

@@ -24,7 +24,6 @@
 
   # Enable sound.
 
-  services.pulseaudio.enable = false;
   services.pipewire = {
     enable = true;
     pulse.enable = true;
@@ -44,10 +43,7 @@
 
     };
     acpilight.enable = true;
-    bluetooth = {
-      enable = true;
-      package = pkgs.bluez;
-    };
+    bluetooth.enable = true;
     logitech.wireless.enable = true;
   };
 
