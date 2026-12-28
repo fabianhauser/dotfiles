@@ -4,15 +4,18 @@
 
   services.btrfs.autoScrub.enable = true;
 
+  boot.supportedFilesystems = [
+    "ntfs"
+    "exfat"
+    "cifs"
+  ];
+
   environment.systemPackages = with pkgs; [
     # Filesystem & Disk Utilities
-    exfat
     samba
-    cifs-utils
     keyutils # required for cifs kerberos auth
     sshfs-fuse
     hdparm
-    ntfs3g
     smartmontools
     parted
     usbutils

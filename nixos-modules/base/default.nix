@@ -16,19 +16,22 @@
 
   # Package management
   nix = {
-    settings.trusted-users = [
-      "root"
-      "@wheel"
-    ];
+    settings = {
+      trusted-users = [
+        "root"
+        "@wheel"
+      ];
+      experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
+    };
     optimise.automatic = true;
     gc = {
       automatic = true;
       dates = "monthly";
       options = "--delete-older-than 60d";
     };
-    extraOptions = ''
-      experimental-features = nix-command flakes
-    '';
   };
 
   # Network services
