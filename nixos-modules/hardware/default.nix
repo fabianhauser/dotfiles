@@ -49,6 +49,21 @@
 
   programs.solaar.enable = true;
 
+  nixpkgs.overlays = [
+    (_final: prev: {
+      pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+        (_pyFinal: pyPrev: {
+          hid-parser = pyPrev.hid-parser.overridePythonAttrs {
+            postPatch = ''
+              substituteInPlace pyproject.toml \
+                --replace-fail "'flit_core >=3.2,<4'" "'flit_core'"
+            '';
+          };
+        })
+      ];
+    })
+  ];
+
   services.hardware.bolt.enable = true;
   services.udisks2.enable = true;
   services.upower.enable = config.powerManagement.enable;
