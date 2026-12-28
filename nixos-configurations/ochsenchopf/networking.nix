@@ -2,11 +2,7 @@
 
 {
   networking = {
-    networkmanager = {
-      enable = true;
-      # Does currently not work...
-      #enableFccUnlock = true;
-    };
+    networkmanager.enable = true;
     useDHCP = false;
   };
 
