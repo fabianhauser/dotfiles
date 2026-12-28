@@ -6,8 +6,8 @@
 }:
 {
   config = lib.mkIf config.dotfiles.desktop.enable {
-    home.packages = with pkgs; [
-      proton-vpn
+    home.packages = [
+      (pkgs.proton-vpn.overrideAttrs { dontCheckPythonMetadata = true; })
     ];
   };
 }
