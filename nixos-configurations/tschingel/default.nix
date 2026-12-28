@@ -9,5 +9,5 @@
   dotfiles.hardware.thinkpad-x1-gen13.enable = true;
   dotfiles.desktop.enable = true;
 
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 }

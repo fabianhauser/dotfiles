@@ -6,7 +6,7 @@
   imports = [ inputs.private.homeConfigurations.work ];
   home = {
     # Mostly defined in private config.
-    stateVersion = "26.05";
+    stateVersion = "26.11";
   };
 
   targets.genericLinux.enable = true;
