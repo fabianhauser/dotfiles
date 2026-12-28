@@ -6,7 +6,7 @@
     ./networking.nix
     ./disko-config.nix
   ];
-  facter.reportPath = ./facter.json;
+  hardware.facter.reportPath = ./facter.json;
   dotfiles.hardware.amd-desktop.enable = true;
   dotfiles.desktop.enable = true;
 

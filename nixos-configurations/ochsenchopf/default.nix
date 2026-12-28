@@ -5,7 +5,7 @@
     ./filesystems.nix
     ./networking.nix
   ];
-  facter.reportPath = ./facter.json; # TODO: Update
+  hardware.facter.reportPath = ./facter.json; # TODO: Update
   dotfiles.hardware.thinkpad-x1-gen9.enable = true;
   dotfiles.desktop.enable = true;
 

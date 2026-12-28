@@ -5,7 +5,7 @@
     ./networking.nix
     ./disko-config.nix
   ];
-  facter.reportPath = ./facter.json;
+  hardware.facter.reportPath = ./facter.json;
   dotfiles.hardware.thinkpad-x1-gen13.enable = true;
   dotfiles.desktop.enable = true;
 

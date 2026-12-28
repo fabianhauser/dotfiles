@@ -1,13 +1,11 @@
 {
   config,
-  inputs,
   pkgs,
   ...
 }:
 {
 
   imports = [
-    inputs.nixos-facter-modules.nixosModules.facter
     ./ecc-memory.nix
     ./amd-desktop.nix
     ./modem-em120r-gl.nix
@@ -58,7 +56,5 @@
   services.hardware.bolt.enable = true;
   services.udisks2.enable = true;
   services.upower.enable = config.powerManagement.enable;
-
-  hardware.facter.enable = true;
 
 }

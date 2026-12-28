@@ -37,7 +37,6 @@
       url = "github:nix-community/lanzaboote";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nixos-facter-modules.url = "github:nix-community/nixos-facter-modules";
     fcc-unlock = {
       url = "github:fabianhauser/fcc-unlock";
       inputs.nixpkgs.follows = "nixpkgs";
