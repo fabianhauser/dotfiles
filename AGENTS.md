@@ -44,7 +44,7 @@
 - `default.nix` — root; imports all sub-modules: base, stylix, desktop, development, work
 - `base/` — always active: git, shell, ssh, vim, gpg, core packages (ripgrep, curl, rsync, …)
 - `desktop/` — gated by `dotfiles.desktop.enable`; sub-dirs: applications/, environment/ (sway, waybar, kanshi), security/, theme/, fonts/, multimedia/
-- `development/` — gated by `dotfiles.development.enable`; contains claude-code/, gh.nix, opencode.nix, psql.nix
+- `development/` — gated by `dotfiles.development.enable`; contains claude-code/
 - `work/` — gated by `dotfiles.work.enable`; imports from `inputs.private.homeModules.work`
 
 **Enable pattern:** features use `lib.mkEnableOption` + `lib.mkIf config.dotfiles.<feature>.enable`
