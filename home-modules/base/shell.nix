@@ -1,11 +1,7 @@
-{ pkgs, config, ... }:
+{ ... }:
 {
-  home.packages = [ config.services.tldr-update.package ];
-  services.tldr-update = {
-    enable = true;
-    package = pkgs.tealdeer;
-  };
   programs = {
+    tealdeer.enable = true;
     bash = {
       enable = true;
       historyIgnore = [
