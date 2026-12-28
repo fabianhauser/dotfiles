@@ -148,8 +148,6 @@ in
       fuzzel # Required for rofimoji
     ];
 
-    xsession.preferStatusNotifierItems = true;
-
     wayland.windowManager.sway = {
       enable = true;
       wrapperFeatures = {

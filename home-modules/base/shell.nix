@@ -43,7 +43,6 @@
       sessionVariables = {
         #TODO: Some of these should be migrated to the according application.
         PGDATABASE = "postgres";
-        NIXOS_OZONE_WL = "1";
       };
     };
 
