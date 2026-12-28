@@ -1,5 +1,4 @@
 {
-  pkgs,
   lib,
   config,
   ...
@@ -8,7 +7,6 @@
   config = lib.mkIf config.dotfiles.desktop.enable {
     programs.firefox = {
       enable = true;
-      package = pkgs.firefox;
     };
     stylix.targets.firefox.enable = false;
     home.sessionVariables = {

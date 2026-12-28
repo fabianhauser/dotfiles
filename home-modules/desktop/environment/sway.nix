@@ -152,8 +152,6 @@ in
 
     wayland.windowManager.sway = {
       enable = true;
-      systemd.enable = true;
-      xwayland = true;
       wrapperFeatures = {
         gtk = true;
       };

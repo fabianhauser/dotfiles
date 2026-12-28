@@ -34,24 +34,20 @@
         }
       '';
       shellOptions = [
-        "autocd"
         "checkjobs"
         "dotglob"
+        "extglob"
         "globstar"
         "histappend"
       ];
       sessionVariables = {
         #TODO: Some of these should be migrated to the according application.
-        GPG_TTY = "$(tty)";
         PGDATABASE = "postgres";
         NIXOS_OZONE_WL = "1";
       };
     };
 
-    autojump = {
-      enable = true;
-      enableBashIntegration = true;
-    };
+    autojump.enable = true;
     powerline-go = {
       enable = true;
       settings = {
@@ -64,10 +60,6 @@
         modules = "ssh,host,root,cwd,perms,dotenv,venv,nix-shell,git,jobs";
       };
     };
-    direnv = {
-      enable = true;
-      enableBashIntegration = true;
-      nix-direnv.enable = true;
-    };
+    direnv.enable = true;
   };
 }
