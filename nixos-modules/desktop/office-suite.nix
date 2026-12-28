@@ -32,7 +32,7 @@
       comic-relief
       #    corefonts # breaks fawesome
       culmus
-      clearlyU
+      clearly-u
       creep
       crimson
       dejavu_fonts
@@ -165,7 +165,6 @@
       work-sans
       wqy_microhei
       wqy_zenhei
-      xits-math
       xkcd-font
       yanone-kaffeesatz
       norwester-font
