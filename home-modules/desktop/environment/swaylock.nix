@@ -8,17 +8,12 @@ let
   inherit (lib) mkIf;
   cfg = config.dotfiles.desktop;
   lock = "${pkgs.swaylock}/bin/swaylock --hide-keyboard-layout --daemonize --show-failed-attempts --color=000000";
-  logTimeCmd = "${pkgs.coreutils}/bin/date --rfc-3339=seconds >> ~/locklog";
-  idleCmd = action: ''${pkgs.sway}/bin/swaymsg "output * dpms ${action}" && ${logTimeCmd}'';
+  idleCmd = action: ''${pkgs.sway}/bin/swaymsg "output * dpms ${action}"'';
 in
 {
   config = mkIf cfg.enable {
     services.swayidle = {
       enable = true;
-      extraArgs = [
-        "-w"
-        "-d"
-      ];
       systemdTargets = [ "sway-session.target" ];
       timeouts = [
         {
