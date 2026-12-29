@@ -89,13 +89,7 @@
               yamlfmt.enable = true;
               mdformat = {
                 enable = true;
-                plugins = pkgs: [
-                  (pkgs.mdformat-frontmatter.overridePythonAttrs (old: {
-                    postPatch = (old.postPatch or "") + ''
-                      substituteInPlace pyproject.toml --replace-fail "flit_core >=2,<4" "flit_core >=2"
-                    '';
-                  }))
-                ];
+                plugins = pkgs: [ pkgs.mdformat-frontmatter ];
               };
             };
             settings.global.excludes = [
